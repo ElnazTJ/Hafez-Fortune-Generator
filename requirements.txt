@@ -1,0 +1,4 @@
+playwright>=1.40
+pikepdf>=9.0
+# only needed for the --png option (optional)
+pypdfium2
