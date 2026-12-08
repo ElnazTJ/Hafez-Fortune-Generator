@@ -1,3 +1,4 @@
+
 # 🍃 Hafez Fortune Generator
 
 A Python script that automatically generates beautifully formatted Hafez fortunes using Persian Nastaliq calligraphy and a custom-designed Yalda PDF template.
@@ -87,17 +88,17 @@ python make_fal.py
 
 ### Available Options
 
-| Command | Description |
-|---|---|
-| `--count 150` | Generate 150 fortunes |
-| `--all` | Generate all 480 fortunes |
-| `--random 20` | Select 20 random fortunes |
-| `--ids 1 7 25` | Generate specific fortunes |
-| `--font gulzar` | Change the Nastaliq font |
-| `--max-beyts 0` | Keep complete poems without trimming |
-| `--split` | Save each fortune as a separate PDF |
-| `--png` | Also export PNG previews (combined PDF only, not with `--split`) |
-| `--out output` | Specify a custom output directory |
+| Command         | Description                                                      |
+| --------------- | ---------------------------------------------------------------- |
+| `--count 150`   | Generate 150 fortunes                                            |
+| `--all`         | Generate all 480 fortunes                                        |
+| `--random 20`   | Select 20 random fortunes                                        |
+| `--ids 1 7 25`  | Generate specific fortunes                                       |
+| `--font gulzar` | Change the Nastaliq font                                         |
+| `--max-beyts 0` | Keep complete poems without trimming                             |
+| `--split`       | Save each fortune as a separate PDF                              |
+| `--png`         | Also export PNG previews (combined PDF only, not with `--split`) |
+| `--out output`  | Specify a custom output directory                                |
 
 ### Supported Fonts
 
@@ -140,5 +141,12 @@ By default, generated files are saved in the `out/` directory:
 
 With the `--split` option, each fortune is saved as an individual PDF.
 
+## 📜 Credits
+
+- **Nastaliq Fonts:** Mehr, Gulzar, and Noto Nastaliq Urdu.
+- **Poem & Interpretation Data:** [HafezPoems](https://github.com/iamomiid/HafezPoems)
+- **Yalda PDF Template:** Designed by me.
+
+---
 
 Made with ❤️ for Yalda Night and the poetry of Hafez, as the Secretary of the Computer Science Association at Shahrekord University.
