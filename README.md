@@ -140,13 +140,5 @@ By default, generated files are saved in the `out/` directory:
 
 With the `--split` option, each fortune is saved as an individual PDF.
 
-## 📜 Credits & Licenses
 
-- **Mehr Nastaliq** — MIT License (Abbas Siddiqi)
-- **Gulzar**, **Noto Nastaliq Urdu** — SIL Open Font License 1.1
-- Poem & interpretation data: *(add the source of `ghazal.json` here)*
-- Yalda template design: CS Student Association, Shahrekord University
-
----
-
-Made with ❤️ for Yalda Night and the poetry of Hafez.
+Made with ❤️ for Yalda Night and the poetry of Hafez, as the Secretary of the Computer Science Association at Shahrekord University.
