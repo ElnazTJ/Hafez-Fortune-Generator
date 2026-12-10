@@ -265,6 +265,32 @@ def build_pdfs(overlay_bytes, items, pick, out_dir, split):
     print(f"Saved: {out}")
     return out
 
+def build_4up_pdf(single_pdf_path: Path, out_dir: Path) -> Path:
+    """Combine every 4 A5 pages into a 2x2 grid on an A3 sheet (2*PAGE_W x 2*PAGE_H)."""
+    src = pikepdf.open(str(single_pdf_path))
+    out_pdf = pikepdf.Pdf.new()
+    W2, H2 = PAGE_W * 2, PAGE_H * 2
+    # مختصات ۴ خانه (بالا-راست، بالا-چپ، پایین-راست، پایین-چپ)
+    slots = [
+        (PAGE_W, PAGE_H, W2, H2),
+        (0,      PAGE_H, PAGE_W, H2),
+        (PAGE_W, 0,      W2, PAGE_H),
+        (0,      0,      PAGE_W, PAGE_H),
+    ]
+    for i in range(0, len(src.pages), 4):
+        sheet = out_pdf.add_blank_page(page_size=(W2, H2))
+        for idx, page in enumerate(src.pages[i:i + 4]):
+            form_xobj = out_pdf.copy_foreign(page.as_form_xobject())
+            sheet.add_overlay(form_xobj, pikepdf.Rectangle(*slots[idx]))
+
+    out_4up = out_dir / "fal_yalda_4up.pdf"
+    out_pdf.save(
+        str(out_4up),
+        compress_streams=True,
+        object_stream_mode=pikepdf.ObjectStreamMode.generate,
+    )
+    print(f"Saved 4-up grid: {out_4up}")
+    return out_4up
 
 def main():
     global MAX_BEYTS, COUNT, FONT, POEM_MAX, POEM_LH, TAFSIR_MAX, TAFSIR_LH
@@ -277,6 +303,7 @@ def main():
     ap.add_argument("--font", choices=FONT_PROFILES, default=DEFAULT_FONT, help="Nastaliq font: mehr | gulzar | noto")
     ap.add_argument("--split", action="store_true", help="save each fortune as a separate PDF")
     ap.add_argument("--png", action="store_true", help="also export PNG previews (combined PDF only)")
+    ap.add_argument("--4up", dest="four_up", action="store_true", help="also export a 2x2 grid PDF (4 fortunes per page)")
     ap.add_argument("--out", type=Path, default=OUT_DIR, help="output directory")
     args = ap.parse_args()
     fname, POEM_MAX, POEM_LH, TAFSIR_MAX, TAFSIR_LH = FONT_PROFILES[args.font]
@@ -311,6 +338,8 @@ def main():
         print(f"Selected the best {len(pick)} of {len(items)} fortunes.")
 
     out = build_pdfs(overlay, items, pick, args.out, args.split)
+    if args.four_up and out:
+        build_4up_pdf(out, args.out)
     ids = [items[n][0] for n in pick]
     (args.out / "selected_ids.txt").write_text(" ".join(map(str, ids)), encoding="utf-8")
 
