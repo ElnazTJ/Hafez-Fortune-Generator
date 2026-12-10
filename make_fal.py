@@ -51,7 +51,7 @@ DATA = HERE / "ghazal.json"
 FONT_PROFILES = {
     #            file                   poem: max  lh    interpretation: max  lh
     "gulzar": ("Gulzar-Regular.ttf",     10.5, 2.1,      10.5, 1.9),
-    "mehr":   ("Mehr.ttf",               12.5, 1.9,      12.0, 1.8),
+    "mehr":   ("Mehr.ttf",               15.5, 1.72,     14.5, 1.68),
     "noto":   ("NotoNastaliqUrdu.ttf",   10.5, 2.3,      10.5, 1.9),
 }
 DEFAULT_FONT = "mehr"
@@ -64,10 +64,10 @@ PAGE_W, PAGE_H = 420.0, 594.96  # A5 size in points (same as the template)
 # They are computed from the inner frame of the template plus the padding values below.
 INNER_BOX = dict(x0=53.5, x1=366.2, y0=138.4, y1=417.4)  # inner frame of the template
 DIVIDER_Y = 284.6                                         # center divider line (with the diamond)
-PAD_X = 16        # distance of the text from the left/right edge of the frame (larger = more empty space)
-PAD_TOP = 13      # distance from the top edge of the frame
-PAD_BOTTOM = 13   # distance from the bottom edge of the frame
-PAD_DIVIDER = 11  # distance from the center divider (above and below)
+PAD_X = 9.5       # فاصله افقی از لبه کادر (عرض متن را روی ~294pt تنظیم می‌کند)
+PAD_TOP = 11.5    # فاصله از لبه بالای کادر
+PAD_BOTTOM = 11.5 # فاصله از لبه پایین کادر
+PAD_DIVIDER = 8.5 # فاصله از خط جداکننده لوزی‌دار وسط
 
 POEM_BOX = dict(x=INNER_BOX["x0"] + PAD_X, y=INNER_BOX["y0"] + PAD_TOP,
                 w=INNER_BOX["x1"] - INNER_BOX["x0"] - 2 * PAD_X,
@@ -76,10 +76,10 @@ TAFSIR_BOX = dict(x=POEM_BOX["x"], y=DIVIDER_Y + PAD_DIVIDER, w=POEM_BOX["w"],
                   h=INNER_BOX["y1"] - PAD_BOTTOM - (DIVIDER_Y + PAD_DIVIDER))
 
 # Max/min font size (pt) and line height
-POEM_MAX, POEM_MIN, POEM_LH = 10.5, 6.0, 2.3
-TAFSIR_MAX, TAFSIR_MIN, TAFSIR_LH = 10.5, 6.0, 1.9
-INNER_PAD_EM = 0.45  # vertical breathing room (em) so the tall Nastaliq strokes are never clipped
-HEMISTICH_GAP = 14  # gap between the two hemistichs (pt)
+POEM_MAX, POEM_MIN, POEM_LH = 15.5, 8.5, 1.72
+TAFSIR_MAX, TAFSIR_MIN, TAFSIR_LH = 14.5, 8.5, 1.68
+INNER_PAD_EM = 0.2   # پدینگ عمودی متناسب با نسخه وب
+HEMISTICH_GAP = 11   # فاصله بین دو مصراع (pt)
 WARN_MIN_PT = 7.0   # fortunes whose poem font falls below this are listed in the report
 MAX_BEYTS = 6       # max number of verses per fortune (None = no limit)
 KEEP_MAQTA = True   # for longer poems: first (MAX_BEYTS-1) verses + the last verse (the Maqta, which contains "Hafez")
